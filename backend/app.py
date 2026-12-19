@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from database import init_database, get_database_connection
 
 def create_app():
@@ -26,7 +26,6 @@ def create_app():
             "SELECT name_id, name, gender FROM name ORDER BY name_id"
         ).fetchall()
         connection.close()
-
         names = []
         for row in rows:
             names.append({
@@ -36,10 +35,25 @@ def create_app():
             })
         return names
 
+    @app.route("/api/swipes", methods=["POST"])
+    def save_swipes():
+        data = request.get_json()
+        session_id = data["session_id"]
+        player_number = data["player_number"]
+        name_id = data["name_id"]
+        liked = data["liked"]
+
+        connection = get_database_connection()
+        connection.execute(
+            "INSERT INTO swipe (session_id, player_number, name_id, liked) VALUES (?, ?, ?, ?)", (session_id,  player_number, name_id, int(liked))
+        )
+        connection.commit()
+        connection.close()
+        return {"message": "Swipe saved"}, 201
+
     init_database()
     return app
 
 app = create_app()
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
-
