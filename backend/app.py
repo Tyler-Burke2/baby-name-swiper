@@ -51,6 +51,50 @@ def create_app():
         connection.close()
         return {"message": "Swipe saved"}, 201
 
+    @app.route("/api/results/<int:session_id>", methods=["GET"])
+    def get_results(session_id):
+        connection = get_database_connection()
+        row = connection.execute(
+            "SELECT COUNT(*) FROM swipe WHERE session_id = ? AND player_number = 1", (session_id,)
+        ).fetchone()
+        count_1 = row[0]
+        row = connection.execute(
+            "SELECT COUNT(*) FROM swipe WHERE session_id = ? AND player_number = 2", (session_id,)
+        ).fetchone()
+        count_2 = row[0]
+        if count_1 < 100 or count_2 < 100:
+            connection.close()
+            return {"complete": False, "player_1_count": count_1, "player_2_count": count_2}
+        rows = connection.execute(
+            """
+            SELECT n.name_id, n.name, n.gender,
+                s1.liked AS player_1_like,
+                s2.liked AS player_2_like
+            FROM name n
+            JOIN swipe s1 ON s1.name_id = n.name_id AND s1.player_number = 1
+            JOIN swipe s2 ON s2.name_id = n.name_id AND s2.player_number = 2
+            WHERE s1.session_id = ? AND s2.session_id = ?
+            ORDER BY n.name_id
+            """,
+            (session_id, session_id)
+        ).fetchall()
+        connection.close()
+
+        both_liked = []
+        both_passed = []
+        split = []
+
+        for row in rows:
+            name = {"name_id": row["name_id"], "name": row["name"], "gender": row["gender"]}
+            if row["player_1_like"] == 1 and row["player_2_like"] == 1:
+                both_liked.append(name)
+            elif row["player_1_like"] == 0 and row["player_2_like"] == 0:
+                both_passed.append(name)
+            else:
+                split.append(name)
+
+        return {"complete": True, "both_liked": both_liked, "both_passed": both_passed, "split": split}
+
     init_database()
     return app
 
