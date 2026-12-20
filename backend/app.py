@@ -1,6 +1,7 @@
 from flask import Flask, request
 from database import init_database, get_database_connection
 
+# FUNCTION FOR ALL THE ENDPOINTS
 def create_app():
     app = Flask(__name__)
 
@@ -8,6 +9,7 @@ def create_app():
     def hello():
         return "Hello!"
 
+    # CREATE SESSION ENDPOINT
     @app.route("/api/sessions", methods=["POST"])
     def create_session():
         connection = get_database_connection()
@@ -18,7 +20,8 @@ def create_app():
         new_id = cursor.lastrowid
         connection.close()
         return {"session_id": new_id}, 201
-    
+
+    # GET LIST OF NAMES ENDPOINT
     @app.route("/api/names", methods=["GET"])
     def get_names():
         connection = get_database_connection()
@@ -35,6 +38,7 @@ def create_app():
             })
         return names
 
+    # SAVE PLAYER SWIPES ENDPOINT
     @app.route("/api/swipes", methods=["POST"])
     def save_swipes():
         data = request.get_json()
@@ -51,6 +55,7 @@ def create_app():
         connection.close()
         return {"message": "Swipe saved"}, 201
 
+    # GET THE RESULTS ENDPOINT
     @app.route("/api/results/<int:session_id>", methods=["GET"])
     def get_results(session_id):
         connection = get_database_connection()
@@ -98,6 +103,7 @@ def create_app():
     init_database()
     return app
 
+# RUN THE FUNCTION THAT WILL CREATE THE APP
 app = create_app()
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
