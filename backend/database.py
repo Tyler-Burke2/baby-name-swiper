@@ -8,6 +8,7 @@ def get_database_connection():
 def init_database():
     connection = get_database_connection()
 
+    # NAME TABLE
     connection.execute("""
         CREATE TABLE IF NOT EXISTS name (
             name_id INTEGER PRIMARY KEY,
@@ -15,12 +16,14 @@ def init_database():
             gender TEXT NOT NULL
         )
     """)
+    # SESSION TABLE
     connection.execute("""
         CREATE TABLE IF NOT EXISTS session (
             session_id INTEGER PRIMARY KEY,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    # SWIPE TABLE
     connection.execute("""
         CREATE TABLE IF NOT EXISTS swipe (
             swipe_id INTEGER PRIMARY KEY,
