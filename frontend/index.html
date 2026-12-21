@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Name Swiper</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Baby Name Swiper</h1>
+    </header>
+    <section id="home-section">
+        <p>Description</p>
+        <button id="start-button">Start</button>
+    </section>
+    <section id="swipe-section" class="hidden">
+        <p id="progress-text">Name 1 of 100</p>
+        <div id="name-card">
+            <h2 id="name-text">Name</h2>
+            <p id="gender-text">Gender</p>
+        </div>
+        <button id="pass-button">Pass</button>
+        <button id="like-button">Like</button>
+    </section>
+    <section id="handoff-section" class="hidden">
+        <h2>Pass device to player 2</h2>
+        <button id="player-two-button">Start Player 2</button>
+    </section>
+    <section id="results-section" class="hidden">
+        <h2>Both liked</h2>
+        <ul id="both-liked-list"></ul>
+        <h2>Both passed</h2>
+        <ul id="both-passed-list"></ul>
+        <h2>Split</h2>
+        <ul id="split-list"></ul>
+        <button id="start-over-button">Start over</button>
+    </section>
+</body>
+</html>
