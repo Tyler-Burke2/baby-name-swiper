@@ -1,11 +1,16 @@
+# SQLite helpers for backend
+# Run app from project root or else a second swiper.db will get created
+
 import sqlite3
 
 def get_database_connection():
+    # row_factory lets us read columns by their name: row["name"]
     connection = sqlite3.connect("swiper.db")
     connection.row_factory = sqlite3.Row
     return connection
 
 def init_database():
+    # Create tables if they don't already exist
     connection = get_database_connection()
 
     # NAME TABLE
@@ -32,6 +37,7 @@ def init_database():
             name_id INTEGER NOT NULL REFERENCES name(name_id),
             liked BOOLEAN NOT NULL CHECK (liked BETWEEN 0 AND 1),
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            -- One swipe per player per name per session
             UNIQUE(session_id, player_number, name_id)
         )
     """)
