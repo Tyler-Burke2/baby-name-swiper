@@ -1,3 +1,7 @@
+# BABY NAME SWIPER
+
+# Run from the project root so that swiper.db path resolves: python3 backend/app.py
+
 from flask import Flask, request
 from database import init_database, get_database_connection
 
@@ -12,6 +16,7 @@ def create_app():
     # CREATE SESSION ENDPOINT
     @app.route("/api/sessions", methods=["POST"])
     def create_session():
+        # Create an empty session. Return new session_id
         connection = get_database_connection()
         cursor = connection.execute(
             "INSERT INTO session DEFAULT VALUES"
@@ -24,6 +29,7 @@ def create_app():
     # GET LIST OF NAMES ENDPOINT
     @app.route("/api/names", methods=["GET"])
     def get_names():
+        # Return all 100 names as JSON ordered by name_id
         connection = get_database_connection()
         rows = connection.execute(
             "SELECT name_id, name, gender FROM name ORDER BY name_id"
@@ -41,6 +47,7 @@ def create_app():
     # SAVE PLAYER SWIPES ENDPOINT
     @app.route("/api/swipes", methods=["POST"])
     def save_swipes():
+        # Save a swipe from JSON: session_id, player_number, name_id, liked 
         data = request.get_json()
         session_id = data["session_id"]
         player_number = data["player_number"]
@@ -48,6 +55,8 @@ def create_app():
         liked = data["liked"]
 
         connection = get_database_connection()
+        # TODO: duplicate swipes currently crash on the UNIQUE rule
+        # return a clean error instead
         connection.execute(
             "INSERT INTO swipe (session_id, player_number, name_id, liked) VALUES (?, ?, ?, ?)", (session_id,  player_number, name_id, int(liked))
         )
@@ -58,6 +67,8 @@ def create_app():
     # GET THE RESULTS ENDPOINT
     @app.route("/api/results/<int:session_id>", methods=["GET"])
     def get_results(session_id):
+        # Return both liked, both passed, and split lists once both 
+        # players have swiped through name list, otherwise report counts.
         connection = get_database_connection()
         row = connection.execute(
             "SELECT COUNT(*) FROM swipe WHERE session_id = ? AND player_number = 1", (session_id,)
@@ -106,4 +117,5 @@ def create_app():
 # RUN THE FUNCTION THAT WILL CREATE THE APP
 app = create_app()
 if __name__ == "__main__":
+    # Port 5001 because macOS AirPlay Receiver uses port 5000.
     app.run(debug=True, port=5001)
