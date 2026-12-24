@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Baby Name Swiper</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- defer runs app.js after the page loads -->
     <script src="app.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Baby Name Swiper</h1>
     </header>
+    <!-- Home screen: shows first, everything else is hidden -->
     <section id="home-section">
         <p>Description</p>
         <button id="start-button">Start</button>
     </section>
+    <!-- Swipe screen: name card plus pass and like buttons -->
     <section id="swipe-section" class="hidden">
         <p id="progress-text">Name 1 of 100</p>
         <div id="name-card">
@@ -24,10 +27,12 @@
         <button id="pass-button">Pass</button>
         <button id="like-button">Like</button>
     </section>
+    <!-- Hand off screen between both partners -->
     <section id="handoff-section" class="hidden">
         <h2>Pass device to player 2</h2>
         <button id="player-two-button">Start Player 2</button>
     </section>
+    <!-- Results screen: lists are filled in by JavaScript -->
     <section id="results-section" class="hidden">
         <h2>Both liked</h2>
         <ul id="both-liked-list"></ul>
