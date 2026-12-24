@@ -1,3 +1,5 @@
+/* Baby Name Swiper styles, mobile first centered columns */
+
 * {
     box-sizing: border-box;
 }
@@ -16,6 +18,7 @@ section {
     padding: 20px;
 }
 
+/* JavaScript toggles this class to show one screen at a time */
 .hidden {
     display: none;
 }
@@ -29,6 +32,7 @@ button {
     margin: 10px;
 }
 
+/* Swipe Card */
 #name-card {
     background-color: white;
     border-radius: 16px;
@@ -51,6 +55,7 @@ button {
     color: gray;
 }
 
+/* 42% each so pass and like fit side by side on a phone without wrapping */
 #pass-button {
     width: 42%;
     background-color: red;
@@ -63,6 +68,7 @@ button {
     color: white;
 }
 
+/* Results lists */
 ul {
     list-style: none;
     padding: 0;
