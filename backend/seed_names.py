@@ -1,7 +1,9 @@
-import json
-from database import get_database_connection
-from database import init_database
+# One time setup that loads the names from names.json into database.
+# Run from project root by doing python3 backend/seed_names.py
+# Safe to rerun
 
+import json
+from database import get_database_connection, init_database
 
 # GETS NAMES FROM LIST
 def load_names_from_json(path):
@@ -11,6 +13,7 @@ def load_names_from_json(path):
 # PUTS NAMES INTO DATABASE
 def insert_names(names):
     connection = get_database_connection()
+    # OR IGNORE means that existing names are skipped
     for name in names:
         connection.execute(
             "INSERT OR IGNORE INTO name(name_id, name, gender) VALUES (?, ?, ?)", (name["id"], name["name"], name["gender"])
