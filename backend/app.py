@@ -2,12 +2,15 @@
 
 # Run from the project root so that swiper.db path resolves: python3 backend/app.py
 
+
 from flask import Flask, request
 from database import init_database, get_database_connection
+from flask_cors import CORS
 
 # FUNCTION FOR ALL THE ENDPOINTS
 def create_app():
     app = Flask(__name__)
+    CORS(app)
 
     @app.route("/hello")
     def hello():

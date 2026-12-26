@@ -25,3 +25,23 @@ function showSection(sectionToShow) {
     }
     sectionToShow.classList.remove("hidden");
 }
+
+// Define variables for the following functions
+let sessionId = null;
+let names = [];
+let currentIndex = 0;
+let currentPlayer = 1;
+const API_BASE = "http://127.0.0.1:5001";
+
+// Ask server to start app, then move sections
+async function startApp() {
+    const response = await fetch(API_BASE+"/api/sessions", {
+        method: "POST"
+    });
+    const data = await response.json();
+    sessionId = data.session_id;
+    console.log("App started: ", sessionId);
+    showSection(swipeSection);
+}
+
+startButton.addEventListener("click", startApp);
