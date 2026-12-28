@@ -112,3 +112,12 @@ async function showResults() {
     fillList(splitList, data.split)
     showSection(resultsSection);
 }
+
+function startOver() {
+    sessionId = null;
+    currentIndex = 0;
+    currentPlayer = 1;
+    showSection(homeSection);
+}
+
+startOverButton.addEventListener("click", startOver);
