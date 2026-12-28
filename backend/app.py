@@ -2,6 +2,8 @@
 
 # Activate venv: source venv/bin/activate
 # Run from the project root so that swiper.db path resolves: python3 backend/app.py
+# Then this in a new terminal: python3 -m http.server 5500 --directory frontend
+# Then open this: http://127.0.0.1:5500
 
 
 from flask import Flask, request

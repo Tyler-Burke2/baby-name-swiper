@@ -79,9 +79,36 @@ async function saveSwipe(liked) {
     } else if (currentPlayer === 1) {
         showSection(handoffSection);
     } else {
-        showSection(resultsSection);
+        showResults();
     }
 }
 
 likeButton.addEventListener("click", function() { saveSwipe(true); });
 passButton.addEventListener("click", function() { saveSwipe(false); });
+
+function startPlayerTwo() {
+    currentPlayer = 2;
+    currentIndex = 0;
+    showName();
+    showSection(swipeSection);
+}
+
+playerTwoButton.addEventListener("click", startPlayerTwo);
+
+function fillList(listElement, nameList) {
+    listElement.innerHTML = "";
+    for (const name of nameList) {
+        const li = document.createElement("li");
+        li.textContent = name.name + " (" + name.gender + ")";
+        listElement.appendChild(li);
+    }
+}
+
+async function showResults() {
+    const response = await fetch(API_BASE + "/api/results/" + sessionId);
+    const data = await response.json();
+    fillList(bothLikedList, data.both_liked)
+    fillList(bothPassedList, data.both_passed)
+    fillList(splitList, data.split)
+    showSection(resultsSection);
+}
