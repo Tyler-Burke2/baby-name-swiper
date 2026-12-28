@@ -41,7 +41,47 @@ async function startApp() {
     const data = await response.json();
     sessionId = data.session_id;
     console.log("App started: ", sessionId);
+    await loadNames();
+    showName();
     showSection(swipeSection);
 }
 
 startButton.addEventListener("click", startApp);
+
+async function loadNames() {
+    const response = await fetch(API_BASE + "/api/names");
+    names = await response.json();
+    console.log("names loaded:", names.length)
+}
+
+function showName() {
+    const name = names[currentIndex];
+    nameText.textContent = name.name;
+    genderText.textContent = name.gender;
+    progressText.textContent = "Name " + (currentIndex + 1) + " of " + names.length;
+}
+
+async function saveSwipe(liked) {
+    const name = names[currentIndex];
+    await fetch(API_BASE + "/api/swipes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            session_id: sessionId,
+            name_id: name.name_id,
+            liked: liked,
+            player_number: currentPlayer,
+        })
+    });
+    currentIndex = currentIndex + 1
+    if (currentIndex < names.length) {
+        showName();
+    } else if (currentPlayer === 1) {
+        showSection(handoffSection);
+    } else {
+        showSection(resultsSection);
+    }
+}
+
+likeButton.addEventListener("click", function() { saveSwipe(true); });
+passButton.addEventListener("click", function() { saveSwipe(false); });

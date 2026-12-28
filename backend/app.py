@@ -1,5 +1,6 @@
 # BABY NAME SWIPER
 
+# Activate venv: source venv/bin/activate
 # Run from the project root so that swiper.db path resolves: python3 backend/app.py
 
 
