@@ -121,3 +121,51 @@ function startOver() {
 }
 
 startOverButton.addEventListener("click", startOver);
+
+let startX = 0;
+const nameCard = document.getElementById("name-card");
+let dragging = false;
+
+nameCard.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    startX = event.clientX;
+    nameCard.setPointerCapture(event.pointerId);
+})
+
+nameCard.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    if (event.buttons === 0) {
+        dragging = false;
+        nameCard.style.transform = "";
+        return;
+    }
+    const moved = event.clientX - startX;
+    nameCard.style.transform = `translateX(${moved}px) rotate(${moved / 40}deg)`;
+});
+
+nameCard.addEventListener("pointerup", (event) => {
+    dragging = false;
+    const moved = event.clientX - startX;
+    if (moved > 100) {
+        nameCard.style.transform = "translateX(600px) rotate(15deg)";
+        setTimeout(() => {
+            nameCard.style.transform = "";
+            saveSwipe(true);
+        }, 100);
+    }
+    else if (moved < -100) {
+        nameCard.style.transform = "translateX(-600px) rotate(-15deg)";
+        setTimeout(() => {
+            nameCard.style.transform = "";
+            saveSwipe(false);
+        }, 100);
+    }
+    else {
+        nameCard.style.transform = "";
+    }
+});
+
+nameCard.addEventListener("pointercancel", () => {
+    dragging = false;
+    nameCard.style.transform = "";
+})
