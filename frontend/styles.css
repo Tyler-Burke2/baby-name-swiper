@@ -56,7 +56,7 @@ button {
     font-weight: 700;
     padding: 16px 48px;
     border-radius: 999px;
-    box-shadow: 0 rpx 0 #d96f8a;
+    box-shadow: 0 4px 0 #d96f8a;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
