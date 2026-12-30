@@ -1,21 +1,37 @@
 /* Baby Name Swiper styles, mobile first centered columns */
+:root {
+    --pink: #F28FA5;
+    --navy: #7FA8E0;
+    --cream: #FBEBDA;
+}
+
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--navy);
+}
+
 body {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
     margin: 0;
     padding: 20px;
     text-align: center;
-    background-color: aliceblue;
+    background-color: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    border: 12px solid var(--navy);
+    background-image: radial-gradient(rgba(242, 143, 165, 0.18) 6px, transparent 7px);
+    background-size: 44px 44px;
 }
 
 section {
     max-width: 500px;
     margin: 0 auto;
     padding: 20px;
+    padding-top: 60px;
 }
 
 /* JavaScript toggles this class to show one screen at a time */
@@ -30,6 +46,28 @@ button {
     border-radius: 8px;
     cursor: pointer;
     margin: 10px;
+}
+
+#start-button {
+    background-color: var(--pink);
+    color: white;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 16px 48px;
+    border-radius: 999px;
+    box-shadow: 0 rpx 0 #d96f8a;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d96f8a;
+}
+
+#start-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #d96f8a;
 }
 
 /* Swipe Card */
@@ -81,4 +119,37 @@ ul {
 li {
     padding: 8px;
     border-bottom: 1px solid #ddd;
+}
+
+h1 {
+    font-size: 44px;
+    margin-top: 40px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.title-baby {
+    color: var(--pink);
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-right: 3px solid var(--pink);
+    width: 4ch;
+    animation: type-baby 3s steps(4) infinite;
+}
+
+@keyframes type-baby {
+    0% { width: 0; }
+    24% { width: 4ch; }
+    56% { width: 4ch; }
+    80% { width: 0; }
+    100% { width: 0; }
+}
+
+.description {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto 32px;
 }
