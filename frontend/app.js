@@ -38,7 +38,9 @@ let currentIndex = 0;
 let currentPlayer = 1;
 // Guards against double taps saving the same name twice \/
 let saving = false;
-const API_BASE = "http://127.0.0.1:5001";
+const API_BASE = window.location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:5001"
+    : "https://baby-name-swiper-zie0.onrender.com";
 
 // Ask server to start app, then move sections
 async function startApp() {
