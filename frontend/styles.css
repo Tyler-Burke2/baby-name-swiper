@@ -52,7 +52,7 @@ button {
 }
 
 /* Pill buttons */
-#start-button, #player-two-button {
+#start-button, #player-two-button, #like-button, #start-over-button {
     background-color: var(--pink);
     color: white;
     font-family: inherit;
@@ -64,22 +64,12 @@ button {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#start-button:hover {
+#start-button:hover, #like-button:hover, #player-two-button:hover, #start-over-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 0 #d96f8a;
 }
 
-#start-button:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #d96f8a;
-}
-
-#player-two-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #d96f8a;
-}
-
-#player-two-button:active {
+#start-button:active, #like-button:active, #player-two-button:active, #start-over-button:active {
     transform: translateY(2px);
     box-shadow: 0 2px 0 #d96f8a;
 }
@@ -115,14 +105,31 @@ button {
 /* 42% each so pass and like fit side by side on a phone without wrapping */
 #pass-button {
     width: 42%;
-    background-color: red;
-    color: white;
+    background-color: white;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 16px 48px;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #639dde;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#pass-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #639dde;
+}
+
+#pass-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #639dde;
 }
 
 #like-button {
     width: 42%;
-    background-color: green;
-    color: white;
+    border: 2px solid transparent;
 }
 
 /* Results lists */
