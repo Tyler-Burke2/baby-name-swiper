@@ -31,6 +31,7 @@ let sessionId = null;
 let names = [];
 let currentIndex = 0;
 let currentPlayer = 1;
+let saving = false;
 const API_BASE = "http://127.0.0.1:5001";
 
 // Ask server to start app, then move sections
@@ -62,6 +63,8 @@ function showName() {
 }
 
 async function saveSwipe(liked) {
+    if (saving) return;
+    saving = true;
     const name = names[currentIndex];
     await fetch(API_BASE + "/api/swipes", {
         method: "POST",
@@ -81,6 +84,7 @@ async function saveSwipe(liked) {
     } else {
         showResults();
     }
+    saving = false;
 }
 
 likeButton.addEventListener("click", function() { saveSwipe(true); });
