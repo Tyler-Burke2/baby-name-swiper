@@ -52,12 +52,19 @@ startButton.addEventListener("click", startApp);
 async function loadNames() {
     const response = await fetch(API_BASE + "/api/names");
     names = await response.json();
+    for (let i = names.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = names[i];
+        names[i] = names[j];
+        names[j] = temp;
+    }
     console.log("names loaded:", names.length)
 }
 
 function showName() {
     const name = names[currentIndex];
     nameText.textContent = name.name;
+    nameText.style.color = name.gender === "Female" ? "var(--pink)" : "var(--navy)";
     genderText.textContent = name.gender;
     progressText.textContent = "Name " + (currentIndex + 1) + " of " + names.length;
 }
