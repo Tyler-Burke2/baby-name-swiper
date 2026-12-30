@@ -14,6 +14,8 @@ const genderText = document.getElementById("gender-text");
 const passButton = document.getElementById("pass-button");
 const likeButton = document.getElementById("like-button");
 const playerTwoButton = document.getElementById("player-two-button");
+const revealSection = document.getElementById("reveal-section");
+const revealButton = document.getElementById("reveal-button");
 const bothLikedList = document.getElementById("both-liked-list");
 const bothPassedList = document.getElementById("both-passed-list");
 const splitList = document.getElementById("split-list");
@@ -21,7 +23,7 @@ const startOverButton = document.getElementById("start-over-button")
 
 // Only one section will be visible at a time
 function showSection(sectionToShow) {
-    const sections = [homeSection, swipeSection,handoffSection, resultsSection];
+    const sections = [homeSection, swipeSection,handoffSection, resultsSection,revealSection];
     for (const section of sections) {
         section.classList.add("hidden");
     }
@@ -94,13 +96,14 @@ async function saveSwipe(liked) {
     } else if (currentPlayer === 1) {
         showSection(handoffSection);
     } else {
-        showResults();
+        showSection(revealSection);
     }
     saving = false;
 }
 
 likeButton.addEventListener("click", function() { saveSwipe(true); });
 passButton.addEventListener("click", function() { saveSwipe(false); });
+revealButton.addEventListener("click", showResults);
 
 function startPlayerTwo() {
     currentPlayer = 2;

@@ -52,7 +52,7 @@ button {
 }
 
 /* Pill buttons */
-#start-button, #player-two-button, #like-button, #start-over-button {
+#start-button, #player-two-button, #like-button, #start-over-button, #reveal-button {
     background-color: var(--pink);
     color: white;
     font-family: inherit;
@@ -64,12 +64,12 @@ button {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#start-button:hover, #like-button:hover, #player-two-button:hover, #start-over-button:hover {
+#start-button:hover, #like-button:hover, #player-two-button:hover, #start-over-button:hover, #reveal-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 0 #d96f8a;
 }
 
-#start-button:active, #like-button:active, #player-two-button:active, #start-over-button:active {
+#start-button:active, #like-button:active, #player-two-button:active, #start-over-button:active, #reveal-button:active {
     transform: translateY(2px);
     box-shadow: 0 2px 0 #d96f8a;
 }
@@ -136,11 +136,34 @@ button {
 ul {
     list-style: none;
     padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
 }
 
 li {
-    padding: 8px;
-    border-bottom: 1px solid #ddd;
+    background-color: var(--cream);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+}
+
+.results-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.results-card.matches {
+    border: 3px solid var(--pink);
+}
+
+.results-card h3 {
+    margin-top: 0;
 }
 
 h1 {

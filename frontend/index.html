@@ -30,17 +30,29 @@
     </section>
     <!-- Hand off screen between both partners -->
     <section id="handoff-section" class="hidden">
-        <h2>Pass device to player 2</h2>
+        <h2>Pass device to Partner 2</h2>
         <button id="player-two-button">Start Player 2</button>
+    </section>
+    <section id="reveal-section" class="hidden">
+        <h2>All done!</h2>
+        <p class="description">Both partners have swiped through all names.</p>
+        <button id="reveal-button">See Results</button>
     </section>
     <!-- Results screen: lists are filled in by JavaScript -->
     <section id="results-section" class="hidden">
-        <h2>Both liked</h2>
-        <ul id="both-liked-list"></ul>
-        <h2>Both passed</h2>
-        <ul id="both-passed-list"></ul>
-        <h2>Split</h2>
-        <ul id="split-list"></ul>
+        <h2>Your Matches:</h2>
+        <div class="results-card matches">
+            <h2>Both Liked</h2>
+            <ul id="both-liked-list"></ul>
+        </div>
+        <div class="results-card">          
+            <h2>Both passed</h2>
+            <ul id="both-passed-list"></ul>
+        </div>
+        <div class="results-card">
+            <h2>Split</h2>
+            <ul id="split-list"></ul>
+        </div>
         <button id="start-over-button">Start over</button>
     </section>
 </body>
