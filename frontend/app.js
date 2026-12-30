@@ -36,7 +36,7 @@ let sessionId = null;
 let names = [];
 let currentIndex = 0;
 let currentPlayer = 1;
-// Guards against double taps saving the same name twice \/
+// Guards against double taps saving the same name twice
 let saving = false;
 const API_BASE = window.location.hostname === "127.0.0.1"
     ? "http://127.0.0.1:5001"
