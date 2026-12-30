@@ -1,4 +1,6 @@
-// TODO Phase 10: connect frontend to backend: start session, load names, save swipes, hand off, results
+// Working Title: Baby - frontend logic
+// Two players swipe through the same names on one device, backend stores results
+// Screens: home, swipe, handoff, results
 
 // Grab every needed element
 const homeSection = document.getElementById("home-section");
@@ -31,6 +33,7 @@ let sessionId = null;
 let names = [];
 let currentIndex = 0;
 let currentPlayer = 1;
+// Guards against double taps saving the same name twice \/
 let saving = false;
 const API_BASE = "http://127.0.0.1:5001";
 
@@ -52,6 +55,7 @@ startButton.addEventListener("click", startApp);
 async function loadNames() {
     const response = await fetch(API_BASE + "/api/names");
     names = await response.json();
+    // Fisher-Yates shuffle so that boy and girl names are mixed every time
     for (let i = names.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const temp = names[i];
@@ -70,6 +74,7 @@ function showName() {
 }
 
 async function saveSwipe(liked) {
+    // Ignores extra clicks while a save is still taking place
     if (saving) return;
     saving = true;
     const name = names[currentIndex];
@@ -133,6 +138,9 @@ function startOver() {
 
 startOverButton.addEventListener("click", startOver);
 
+// -- Card Dragging --
+// Card follows the pointer; past 100px flies off screen and saves the swipe
+// Buttons are still there as a backup
 let startX = 0;
 const nameCard = document.getElementById("name-card");
 let dragging = false;
@@ -140,11 +148,13 @@ let dragging = false;
 nameCard.addEventListener("pointerdown", (event) => {
     dragging = true;
     startX = event.clientX;
+    // Keep receiving pointer events even when off the card
     nameCard.setPointerCapture(event.pointerId);
 })
 
 nameCard.addEventListener("pointermove", (event) => {
     if (!dragging) return;
+    // Safety net: if pointerup was missed, reset instead of leaving the card stuck somewhere it shouldn't be
     if (event.buttons === 0) {
         dragging = false;
         nameCard.style.transform = "";

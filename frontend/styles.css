@@ -1,15 +1,17 @@
-/* Baby Name Swiper styles, mobile first centered columns */
+/* Working Title: Baby styles, mobile first centered columns */
+
+/* Palette: pink, baby blue, cream */
 :root {
     --pink: #F28FA5;
     --navy: #7FA8E0;
     --cream: #FBEBDA;
 }
 
-
 * {
     box-sizing: border-box;
 }
 
+/* Matches frame so Mac overscroll doesn't also show cream */
 html {
     background-color: var(--navy);
 }
@@ -23,6 +25,7 @@ body {
     color: var(--navy);
     min-height: 100vh;
     border: 12px solid var(--navy);
+    /* Creates pink transparent polka dots */
     background-image: radial-gradient(rgba(242, 143, 165, 0.18) 6px, transparent 7px);
     background-size: 44px 44px;
 }
@@ -48,7 +51,8 @@ button {
     margin: 10px;
 }
 
-#start-button {
+/* Pill buttons */
+#start-button, #player-two-button {
     background-color: var(--pink);
     color: white;
     font-family: inherit;
@@ -70,6 +74,16 @@ button {
     box-shadow: 0 2px 0 #d96f8a;
 }
 
+#player-two-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d96f8a;
+}
+
+#player-two-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #d96f8a;
+}
+
 /* Swipe Card */
 #name-card {
     background-color: white;
@@ -81,6 +95,7 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    /* touch-action & user-select stop scrolling and text highlights mid drag */
     touch-action: none;
     user-select: none;
     cursor: grab;
@@ -128,6 +143,7 @@ h1 {
     letter-spacing: 0.5px;
 }
 
+/* Typewriter logo: "Baby" types in and out on loop showing indecision in naming a baby. */
 .title-baby {
     color: var(--pink);
     display: inline-block;
