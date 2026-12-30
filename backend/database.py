@@ -1,11 +1,17 @@
 # SQLite helpers for backend
-# Run app from project root or else a second swiper.db will get created
+# Database and names.json paths are relative to this file so that the app runs the same locally as it does on Render.
 
+import json
 import sqlite3
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "swiper.db"
+NAMES_PATH = BASE_DIR / "data" / "names.json"
 
 def get_database_connection():
     # row_factory lets us read columns by their name: row["name"]
-    connection = sqlite3.connect("swiper.db")
+    connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -41,6 +47,16 @@ def init_database():
             UNIQUE(session_id, player_number, name_id)
         )
     """)
+
+    count = connection.execute("SELECT COUNT(*) FROM name").fetchone()[0]
+    if count == 0:
+        with open(NAMES_PATH) as file:
+            names = json.load(file)
+        for entry in names:
+            connection.execute(
+                "INSERT INTO name (name_id, name, gender) VALUES (?, ?, ?)",
+                (entry["id"], entry["name"], entry["gender"])
+            )
 
     connection.commit()
     connection.close()
