@@ -27,18 +27,14 @@ body {
     /* Creates pink transparent polka dots */
     background-image: radial-gradient(rgba(242, 143, 165, 0.18) 6px, transparent 7px);
     background-size: 44px 44px;
-    height: 100dvh;
-    overflow: hidden;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+    min-height: 100dvh;
 }
 
 section {
     max-width: 500px;
     margin: 0 auto;
     padding: 20px;
-    padding-top: 60px;
+    padding-top: 10px;
 }
 
 /* JavaScript toggles this class to show one screen at a time */
@@ -159,10 +155,6 @@ button {
 
 /* Results lists */
 #results-section {
-    overflow-y: auto;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
     padding-bottom: 24px;
 }
 
@@ -203,7 +195,7 @@ h1 {
     font-size: clamp(32px, 9vw, 44px);
     min-height: 1.2em;
     margin-top: 40px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     letter-spacing: 0.5px;
 }
 
