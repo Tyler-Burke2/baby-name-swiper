@@ -179,9 +179,9 @@ nameCard.addEventListener("pointerup", (event) => {
     const moved = event.clientX - startX;
     if (moved > 75) {
         nameCard.style.transform = "translateX(600px) rotate(15deg)";
-        setTimeout(() => {
+        setTimeout(async () => {
+            await saveSwipe(true);
             nameCard.style.transform = "";
-            saveSwipe(true);
         }, 100);
     }
     else if (moved < -75) {

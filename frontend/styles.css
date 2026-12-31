@@ -28,6 +28,9 @@ body {
     /* Creates pink transparent polka dots */
     background-image: radial-gradient(rgba(242, 143, 165, 0.18) 6px, transparent 7px);
     background-size: 44px 44px;
+    height: 100dvh;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 section {
@@ -137,6 +140,11 @@ button {
 }
 
 /* Results lists */
+#results-section {
+    height: 100%;
+    overflow-y: auto;
+}
+
 ul {
     list-style: none;
     padding: 0;
