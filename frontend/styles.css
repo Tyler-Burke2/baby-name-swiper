@@ -30,6 +30,8 @@ body {
     height: 100dvh;
     overflow: hidden;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 }
 
 section {
@@ -78,6 +80,23 @@ button {
 #start-button:active, #like-button:active, #player-two-button:active, #start-over-button:active, #reveal-button:active {
     transform: translateY(2px);
     box-shadow: 0 2px 0 #d96f8a;
+}
+
+.progress-track {
+    height: 10px;
+    background: white;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px auto 16px;
+    max-width: 400px;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--pink);
+    transition: width 0.2s;
 }
 
 /* Swipe Card */
@@ -140,8 +159,11 @@ button {
 
 /* Results lists */
 #results-section {
-    height: 100%;
     overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 24px;
 }
 
 ul {

@@ -24,6 +24,7 @@ const startOverButton = document.getElementById("start-over-button")
 const bothLikedCount = document.getElementById("both-liked-count");
 const bothPassedCount = document.getElementById("both-passed-count");
 const splitCount = document.getElementById("split-count");
+const progressFill = document.getElementById("progress-fill");
 
 // Only one section will be visible at a time
 function showSection(sectionToShow) {
@@ -83,6 +84,7 @@ function showName() {
     nameText.style.color = name.gender === "Female" ? "var(--pink)" : "var(--navy)";
     genderText.textContent = name.gender;
     progressText.textContent = "Name " + (currentIndex + 1) + " of " + names.length;
+    progressFill.style.width = ((currentIndex + 1) / names.length * 100) + "%";
 }
 
 async function saveSwipe(liked) {
@@ -208,3 +210,9 @@ nameCard.addEventListener("pointercancel", () => {
 })
 
 fetch(`${API_BASE}/hello`).catch(() => {});
+
+document.addEventListener("keydown", (event) => {
+    if (swipeSection.classList.contains("hidden")) return;
+    if (event.key === "ArrowRight") saveSwipe(true);
+    if (event.key === "ArrowLeft") saveSwipe(false);
+});
