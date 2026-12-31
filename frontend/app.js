@@ -21,6 +21,9 @@ const bothLikedList = document.getElementById("both-liked-list");
 const bothPassedList = document.getElementById("both-passed-list");
 const splitList = document.getElementById("split-list");
 const startOverButton = document.getElementById("start-over-button")
+const bothLikedCount = document.getElementById("both-liked-count");
+const bothPassedCount = document.getElementById("both-passed-count");
+const splitCount = document.getElementById("split-count");
 
 // Only one section will be visible at a time
 function showSection(sectionToShow) {
@@ -136,6 +139,9 @@ async function showResults() {
     fillList(bothLikedList, data.both_liked)
     fillList(bothPassedList, data.both_passed)
     fillList(splitList, data.split)
+    bothLikedCount.textContent = data.both_liked.length;
+    bothPassedCount.textContent = data.both_passed.length;
+    splitCount.textContent = data.split.length;
     showSection(resultsSection);
 }
 
