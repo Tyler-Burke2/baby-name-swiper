@@ -177,14 +177,14 @@ nameCard.addEventListener("pointermove", (event) => {
 nameCard.addEventListener("pointerup", (event) => {
     dragging = false;
     const moved = event.clientX - startX;
-    if (moved > 100) {
+    if (moved > 75) {
         nameCard.style.transform = "translateX(600px) rotate(15deg)";
         setTimeout(() => {
             nameCard.style.transform = "";
             saveSwipe(true);
         }, 100);
     }
-    else if (moved < -100) {
+    else if (moved < -75) {
         nameCard.style.transform = "translateX(-600px) rotate(-15deg)";
         setTimeout(() => {
             nameCard.style.transform = "";
@@ -200,3 +200,5 @@ nameCard.addEventListener("pointercancel", () => {
     dragging = false;
     nameCard.style.transform = "";
 })
+
+fetch(`${API_BASE}/hello`).catch(() => {});
