@@ -23,7 +23,6 @@ body {
     text-align: center;
     background-color: var(--cream);
     color: var(--navy);
-    min-height: 100vh;
     border: 12px solid var(--navy);
     /* Creates pink transparent polka dots */
     background-image: radial-gradient(rgba(242, 143, 165, 0.18) 6px, transparent 7px);
