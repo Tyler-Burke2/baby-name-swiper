@@ -13,7 +13,7 @@ Naming a baby is a lot of pressure. This app, Working Title: Baby, is designed t
 <p align="center">
   <img src="docs/HomeScreen.png" width="260" alt="Home Screen">
   <img src="docs/SwipeScreen.png" width="260" alt="Swipe Screen">
-  <img src="docs/ResultsScreen.png width="260" alt="Results Screen">
+  <img src="docs/ResultsScreen.png" width="260" alt="Results Screen">
 </p>
 
 ## Features
@@ -47,8 +47,8 @@ startup, so a fresh deploy needs no manual setup.
 ## Design
 
 <p align="center">
-  <img src="docs/flowchart.png" width="700" alt="Flow Chart">
-  <img src="docs/erd.png" width="700" alt="ERD">
+  <img src="docs/flowchart.png" width="260" alt="Flow Chart">
+  <img src="docs/erd.png" width="260" alt="ERD">
 </p>
 
 ## Running locally
