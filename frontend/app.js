@@ -189,14 +189,20 @@ nameCard.addEventListener("pointerup", (event) => {
         nameCard.style.transform = "translateX(600px) rotate(15deg)";
         setTimeout(async () => {
             await saveSwipe(true);
+            nameCard.style.transition = "none";
             nameCard.style.transform = "";
+            void nameCard.style.offsetWidth;
+            nameCard.style.transition = "";
         }, 100);
     }
     else if (moved < -75) {
         nameCard.style.transform = "translateX(-600px) rotate(-15deg)";
-        setTimeout(() => {
+        setTimeout(async () => {
+            await saveSwipe(false);
+            nameCard.style.transform = "none";
             nameCard.style.transform = "";
-            saveSwipe(false);
+            void nameCard.offsetWidth;
+            nameCard.style.transform = "";
         }, 100);
     }
     else {
