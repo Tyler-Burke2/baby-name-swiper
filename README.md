@@ -8,6 +8,14 @@ Naming a baby is a lot of pressure. This app, Working Title: Baby, is designed t
 > the first load can take up to a minute. The app shows a loading
 > screen while it wakes up.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/HomeScreen.png" width="260" alt="Home Screen">
+  <img src="docs/SwipeScreen.png" width="260" alt="Swipe Screen">
+  <img src="docs/ResultsScreen.png width="260" alt="Results Screen">
+</p>
+
 ## Features
 
 - Drag-to-swipe cards with tilt, plus Like/Pass buttons as backup
@@ -35,6 +43,13 @@ Naming a baby is a lot of pressure. This app, Working Title: Baby, is designed t
 
 The database seeds itself from `backend/data/names.json` on first
 startup, so a fresh deploy needs no manual setup.
+
+## Design
+
+<p align="center">
+  <img src="docs/flowchart.png" width="700" alt="Flow Chart">
+  <img src="docs/erd.png" width="700" alt="ERD">
+</p>
 
 ## Running locally
 
