@@ -12,8 +12,8 @@ Naming a baby is a lot of pressure. This app, Working Title: Baby, is designed t
 
 <p align="center">
   <img src="docs/HomeScreen.png" width="260" alt="Home Screen">
-  <img src="docs/SwipeScreen.png" width="260" alt="Swipe Screen">
   <img src="docs/ResultsScreen.png" width="260" alt="Results Screen">
+  <img src="docs/SwipeScreen.png" width="260" alt="Swipe Screen">
 </p>
 
 ## Features
